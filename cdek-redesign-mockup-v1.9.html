@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cdek-lk.online, редизайн v1.9</title>
+  <style>
+    :root {
+      --bg:#f3f6f5; --surface:#fff; --soft:#f7faf8; --line:#dde6e2; --text:#162127; --muted:#64737a;
+      --green:#1fa65b; --green-dark:#158347; --green-soft:#ecf8f0; --dark:#11231a; --radius:22px;
+      --shadow:0 18px 40px rgba(14,34,24,.08); --max:1180px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Inter, Arial, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    body.modal-open { overflow:hidden; }
+    .wrap { width:min(var(--max), calc(100% - 24px)); margin:0 auto; }
+    a { color:inherit; }
+    header { position:sticky; top:0; z-index:30; backdrop-filter:blur(12px); background:rgba(243,246,245,.9); border-bottom:1px solid var(--line); }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 0; }
+    .brand { display:flex; gap:12px; align-items:center; text-decoration:none; }
+    .logo { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:linear-gradient(135deg,var(--green),#46c878); color:#fff; font-weight:800; }
+    .brand strong { display:block; font-size:16px; }
+    .brand span { color:var(--muted); font-size:12px; }
+    .menu { display:flex; gap:18px; flex-wrap:wrap; font-size:14px; color:var(--muted); }
+    .menu a { text-decoration:none; }
+    .menu a:hover { color:var(--green-dark); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 20px; border-radius:999px; font-weight:700; border:1px solid transparent; text-decoration:none; cursor:pointer; font:inherit; transition:.2s ease; }
+    .btn-main { background:var(--green); color:#fff; box-shadow:0 12px 24px rgba(31,166,91,.24); }
+    .btn-main:hover { background:var(--green-dark); }
+    .btn-secondary { background:#fff; border-color:var(--line); color:var(--text); }
+    .btn-secondary:hover { border-color:var(--green); color:var(--green-dark); }
+    .hero,.section { padding:28px 0; }
+    .hero-grid,.grid-2,.grid-3 { display:grid; gap:18px; }
+    .hero-grid { grid-template-columns:1.1fr .9fr; }
+    .grid-2 { grid-template-columns:repeat(2,1fr); }
+    .grid-3 { grid-template-columns:repeat(3,1fr); }
+    .panel,.card,.compare-wrap,.faq-item,.footer-box,.cta-band,.modal-card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    .hero-main { padding:40px; background:linear-gradient(180deg,#fff,#fbfcfc); }
+    .hero-side { display:grid; gap:14px; align-content:start; }
+    .hero-side .card,.hero-main { border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    .hero-side .card { padding:24px; }
+    .hero-mockup { padding:28px; background:linear-gradient(180deg,#ffffff,#f6faf8); position:relative; overflow:hidden; }
+    .hero-mockup::before { content:""; position:absolute; inset:-20% -10% auto auto; width:220px; height:220px; background:radial-gradient(circle, rgba(31,166,91,.12), transparent 68%); }
+    .mockup-window { position:relative; background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px; box-shadow:0 14px 30px rgba(14,34,24,.08); min-height:290px; }
+    .mockup-top { display:flex; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    .mockup-title { font-weight:700; font-size:18px; }
+    .mockup-sub { color:var(--muted); font-size:13px; }
+    .mockup-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px; }
+    .mock-card { padding:14px; border-radius:16px; background:var(--soft); border:1px solid var(--line); font-size:14px; }
+    .mock-card strong { display:block; font-size:16px; margin-bottom:4px; }
+    .mock-badge { position:absolute; padding:10px 12px; border-radius:14px; background:#fff; border:1px solid var(--line); box-shadow:0 10px 20px rgba(0,0,0,.08); font-size:13px; font-weight:700; }
+    .mock-badge.top { top:18px; right:18px; }
+    .mock-badge.bottom { left:18px; bottom:18px; }
+    .hero-mini-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .hero-mini-bar div { padding:12px 14px; border-radius:16px; background:var(--soft); border:1px solid var(--line); font-size:13px; }
+    .eyebrow { display:inline-flex; padding:8px 12px; border-radius:999px; background:var(--green-soft); color:var(--green-dark); font-size:13px; font-weight:700; margin-bottom:16px; }
+    h1 { margin:0 0 16px; font-size:clamp(36px,5vw,58px); line-height:1.02; letter-spacing:-0.03em; }
+    h2 { margin:0; font-size:clamp(28px,3vw,38px); line-height:1.08; letter-spacing:-0.02em; }
+    h3 { margin:0 0 10px; font-size:20px; }
+    p { margin:0; }
+    .lead { color:var(--muted); font-size:18px; max-width:760px; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; margin:22px 0 14px; }
+    .chips { display:flex; gap:10px; flex-wrap:wrap; }
+    .chip { padding:10px 14px; border-radius:999px; background:var(--soft); border:1px solid var(--line); font-size:14px; }
+    .metric-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:16px; }
+    .metric { padding:16px; background:var(--soft); border:1px solid var(--line); border-radius:16px; }
+    .metric strong { display:block; font-size:24px; margin-bottom:6px; }
+    .section-head { display:flex; justify-content:space-between; align-items:end; gap:18px; margin-bottom:18px; }
+    .muted { color:var(--muted); }
+    .card { padding:24px; }
+    .list { margin:14px 0 0; padding-left:18px; color:var(--muted); }
+    .list li { margin-bottom:8px; }
+    table.compare-table { width:100%; min-width:820px; border-collapse:collapse; font-size:15px; }
+    .compare-table th,.compare-table td { padding:18px; border-bottom:1px solid var(--line); text-align:center; vertical-align:middle; }
+    .compare-table th:first-child,.compare-table td:first-child { text-align:left; width:38%; }
+    .compare-table thead th { background:#fbfcfc; font-size:14px; }
+    .compare-table tbody tr:nth-child(even) { background:#f7faf8; }
+    .yes { color:var(--green); font-size:18px; font-weight:800; }
+    .no { color:#a7b4af; font-size:18px; font-weight:700; }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .step { padding:20px; min-height:auto; }
+    .num { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--green-soft); color:var(--green-dark); font-weight:800; margin-bottom:14px; }
+    .faq-item { padding:0; overflow:hidden; margin-bottom:12px; }
+    .faq-btn { width:100%; text-align:left; background:transparent; border:0; padding:20px 22px; font:inherit; font-weight:700; display:flex; justify-content:space-between; cursor:pointer; }
+    .faq-content { display:none; padding:0 22px 20px; color:var(--muted); }
+    .faq-item.open .faq-content { display:block; }
+    .faq-item.open .faq-btn span:last-child { transform:rotate(45deg); }
+    .faq-btn span:last-child { transition:.2s ease; font-size:24px; }
+    .cta-band { padding:30px; display:grid; grid-template-columns:1.1fr .9fr; gap:18px; align-items:center; background:linear-gradient(135deg,#12241b,#1a3228); color:#f2f8f4; }
+    .cta-band p { color:rgba(242,248,244,.82); }
+    .footer-box { padding:24px; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; margin:28px 0 36px; }
+    .footer-links { display:flex; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:14px; }
+    .floating-actions { position:fixed; right:18px; bottom:20px; z-index:40; display:flex; flex-direction:column; gap:10px; }
+    .float-btn { width:54px; height:54px; border-radius:50%; border:0; cursor:pointer; box-shadow:0 14px 30px rgba(0,0,0,.16); display:grid; place-items:center; font-size:22px; text-decoration:none; }
+    .float-call { background:var(--green); color:#fff; }
+    .float-up { background:#fff; color:var(--text); border:1px solid var(--line); opacity:0; pointer-events:none; transform:translateY(8px); transition:.2s ease; }
+    .float-up.show { opacity:1; pointer-events:auto; transform:translateY(0); }
+    .modal { position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(9,17,12,.58); z-index:60; }
+    .modal.open { display:flex; }
+    .modal-card { width:min(860px,100%); max-height:88vh; overflow:auto; padding:26px; position:relative; }
+    .modal-close { position:absolute; top:16px; right:16px; width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:22px; }
+    .modal-tabs { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 18px; }
+    .modal-tab { padding:10px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; cursor:pointer; font-weight:700; }
+    .modal-tab.active { background:var(--green); color:#fff; border-color:var(--green); }
+    .form-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .field.full { grid-column:1 / -1; }
+    label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+    input,textarea { width:100%; padding:14px 16px; border-radius:14px; border:1px solid var(--line); font:inherit; }
+    textarea { min-height:100px; resize:vertical; }
+    .checkbox { display:flex; gap:10px; align-items:flex-start; color:var(--muted); font-size:14px; }
+    .checkbox input { width:18px; height:18px; margin-top:2px; }
+    .error { color:#bf3a3a; font-size:12px; margin-top:6px; display:none; }
+    .field.invalid .error { display:block; }
+    .field.invalid input,.field.invalid textarea { border-color:#d96d6d; }
+    .form-note { color:var(--muted); font-size:13px; margin-top:10px; }
+    .form-success { display:none; padding:20px; border-radius:18px; background:var(--green-soft); border:1px solid #cfe7d6; margin-top:10px; }
+    .hidden { display:none !important; }
+    .sticky-mobile { display:none; }
+    @media (max-width:980px) {
+      .hero-grid,.grid-2,.grid-3,.steps,.cta-band,.metric-grid,.form-grid,.hero-mini-bar,.mockup-grid { grid-template-columns:1fr; }
+      .section-head { flex-direction:column; align-items:start; }
+      .menu { display:none; }
+    }
+    @media (max-width:760px) {
+      .hero-main,.hero-side .card,.card,.compare-wrap,.faq-item,.footer-box,.cta-band,.modal-card { border-radius:18px; }
+      .sticky-mobile { position:sticky; bottom:0; z-index:35; display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:10px; background:rgba(243,246,245,.96); border-top:1px solid var(--line); }
+      .sticky-mobile .btn { padding:12px 14px; font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand">
+        <div class="logo">C</div>
+        <div><strong>Договор со СДЭК</strong><span>редизайн v1.9, hero cleanup</span></div>
+      </a>
+      <nav class="menu">
+        <a href="#paths">Сценарии</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#compare">Сравнение</a>
+        <a href="#steps">Подключение</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="cta-row" style="margin:0;">
+        <button class="btn btn-secondary" data-open-modal="consult">Консультация</button>
+        <button class="btn btn-main" data-open-modal="questionnaire">Анкета</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="eyebrow">Для юрлиц, ИП и самозанятых</div>
+          <h1>Подключите договор со СДЭК для бизнеса без лишней бюрократии</h1>
+          <p class="lead">Поможем пройти оформление, выбрать подходящий формат работы и выйти на первую отправку без лишней бюрократии.</p>
+          <div class="cta-row">
+            <button class="btn btn-secondary" data-open-modal="consult">Получить консультацию</button>
+            <button class="btn btn-main" data-open-modal="questionnaire">Заполнить анкету</button>
+          </div>
+          <p class="muted" style="margin-bottom:14px;">Готовы подключаться, переходите к анкете. Если хотите сначала уточнить условия, начните с консультации.</p>
+          <div class="chips">
+            <div class="chip">Скидка до 70% на отправления</div>
+            <div class="chip">Без визита в офис</div>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="hero-mockup card">
+            <div class="mockup-window">
+              <div class="mock-badge top">API / интеграция</div>
+              <div class="mockup-top">
+                <div>
+                  <div class="mockup-title">Личный кабинет СДЭК</div>
+                  <div class="mockup-sub">Оформление, статусы, документы, запуск отправок</div>
+                </div>
+              </div>
+              <div class="mockup-grid">
+                <div class="mock-card"><strong>Оформление</strong>создание и ведение отправлений</div>
+                <div class="mock-card"><strong>Статусы</strong>отслеживание и контроль доставки</div>
+                <div class="mock-card"><strong>Документы</strong>работа с заказами и данными</div>
+                <div class="mock-card"><strong>API</strong>интеграция для интернет-магазинов</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paths">
+      <div class="section-head">
+        <div><h2>Можно начать с консультации или сразу перейти к оформлению</h2></div>
+        <p class="muted">Оба сценария рабочие. Выбирайте тот, который подходит вашему этапу.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="eyebrow">Консультация</div>
+          <h3>Нужна помощь в выборе условий?</h3>
+          <p class="muted">Если вы только сравниваете варианты, хотите понять тарифы, документы и как будет устроена работа, оставьте заявку на консультацию.</p>
+          <ul class="list">
+            <li>впервые заключаете договор на доставку</li>
+            <li>хотите понять, есть ли выгода для ваших объёмов</li>
+            <li>нужна помощь с документами и порядком подключения</li>
+            <li>важны ответы до заполнения анкеты</li>
+          </ul>
+          <button class="btn btn-secondary" data-open-modal="consult">Получить консультацию</button>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Анкета</div>
+          <h3>Готовы подключаться?</h3>
+          <p class="muted">Если вы уже приняли решение, заполните анкету. После этого менеджер свяжется с вами, проверит данные и поможет пройти оформление до подключения.</p>
+          <ul class="list">
+            <li>вы уже знаете, что хотите работать со СДЭК</li>
+            <li>у вас есть реквизиты и контактные данные</li>
+            <li>важно быстрее перейти к оформлению</li>
+            <li>нужен понятный маршрут до первой отправки</li>
+          </ul>
+          <button class="btn btn-main" data-open-modal="questionnaire">Заполнить анкету</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="benefits">
+      <div class="section-head">
+        <div><h2>Что вы получаете после подключения</h2></div>
+        <p class="muted">Собрали преимущества по трём понятным группам: экономия, удобство работы и сервис для ваших клиентов.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Экономия на доставке</h3><p class="muted">Скидки на отправления до 70% в зависимости от параметров и формата работы.</p></div>
+        <div class="card"><h3>Первая отправка бесплатно</h3><p class="muted">Можно протестировать процесс на практике и без лишних затрат стартовать работу.</p></div>
+        <div class="card"><h3>Бесплатная упаковка</h3><p class="muted">Фирменные пакеты и конверты формата A4 и A3 для подходящих отправлений.</p></div>
+        <div class="card"><h3>Личный кабинет СДЭК</h3><p class="muted">Оформление отправлений, контроль статусов и работа с заказами в одном месте.</p></div>
+        <div class="card"><h3>Подключение API</h3><p class="muted">Для интернет-магазинов и проектов, которым важна автоматизация расчёта и передачи заказов.</p></div>
+        <div class="card"><h3>Закреплённый менеджер</h3><p class="muted">Помогает на этапе подключения и остаётся на связи по рабочим вопросам.</p></div>
+        <div class="card"><h3>Наложенный платёж</h3><p class="muted">Удобный формат для продаж с оплатой при получении.</p></div>
+        <div class="card"><h3>Примерка и осмотр вложения</h3><p class="muted">Полезно для e-commerce и товаров, где важен комфорт получателя.</p></div>
+        <div class="card"><h3>Хранение отправления до 7 дней</h3><p class="muted">Дополнительное время на получение без лишнего напряжения для клиента.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="section-head">
+        <div><h2>Что доступно по разным форматам работы</h2></div>
+        <p class="muted">Этот формат ближе к реальной логике выбора и лучше показывает суть, чем чрезмерно упрощённое сравнение.</p>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Возможности</th>
+              <th>Без договора</th>
+              <th>Договор курьерских услуг</th>
+              <th>Договор для интернет-магазина</th>
+              <th>Договор с самозанятыми</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Сверхвыгодный тариф</td><td><span class="no">×</span></td><td><span class="no">×</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Наложенный платёж</td><td><span class="no">×</span></td><td><span class="no">×</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Бесплатная частичная доставка</td><td><span class="no">×</span></td><td><span class="no">×</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Бесплатный осмотр вложения</td><td><span class="no">×</span></td><td><span class="no">×</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Бесплатная примерка</td><td><span class="no">×</span></td><td><span class="no">×</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Бесплатная упаковка</td><td><span class="no">×</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Постоплата за услуги 1 раз в месяц</td><td><span class="no">×</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Скидки при большом количестве отправлений</td><td><span class="no">×</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Интеграция с базой СДЭК по API</td><td><span class="no">×</span></td><td><span class="no">×</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Закреплённый менеджер</td><td><span class="no">×</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Бесплатное хранение заказа 7 дней</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Отслеживание заказа</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Личный кабинет</td><td><span class="no">×</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>Страхование</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+            <tr><td>SMS-оповещение</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="steps">
+      <div class="section-head">
+        <div><h2>Как проходит подключение</h2></div>
+        <p class="muted">Весь процесс можно пройти удалённо.</p>
+      </div>
+      <div class="steps">
+        <div class="card step"><div class="num">1</div><h3>Оставляете заявку</h3><p class="muted">Консультация или анкета.</p></div>
+        <div class="card step"><div class="num">2</div><h3>Связывается менеджер</h3><p class="muted">Уточняем формат и данные.</p></div>
+        <div class="card step"><div class="num">3</div><h3>Проходим оформление</h3><p class="muted">Дистанционно и без лишних шагов.</p></div>
+        <div class="card step"><div class="num">4</div><h3>Запускаете отправки</h3><p class="muted">Получаете доступ и начинаете работу.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="trust">
+      <div class="section-head">
+        <div><h2>Почему нам доверяют подключение</h2></div>
+        <p class="muted">Этот блок лучше усилять фактами и реальными кейсами. Пока оставляю его аккуратным и без лишнего рекламного пафоса.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3>Для интернет-магазинов</h3><p class="muted">Регулярные отправки, наложенный платёж, примерка и осмотр вложения.</p><p style="margin-top:12px;">Подходит тем, кому нужна не разовая отправка, а рабочая схема доставки для заказов.</p></div>
+        <div class="card"><h3>Для ИП и малого бизнеса</h3><p class="muted">Быстрый старт, понятное оформление, личный кабинет и скидки на доставку.</p><p style="margin-top:12px;">Помогает быстрее выйти на системную работу с отправлениями без лишней бюрократии.</p></div>
+        <div class="card"><h3>Для самозанятых</h3><p class="muted">Отдельный сценарий подключения и помощь по шагам.</p><p style="margin-top:12px;">Если важна официальная и удобная схема работы с доставкой, можно начать с консультации или сразу перейти к анкете.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <div><h2>Частые вопросы</h2></div>
+        <p class="muted">Короткий набор вопросов, которые чаще всего влияют на решение о подключении.</p>
+      </div>
+      <div class="faq-item open"><button class="faq-btn"><span>Можно ли оформить договор удалённо?</span><span>+</span></button><div class="faq-content">Да. Подключение проходит дистанционно, без необходимости ехать в офис.</div></div>
+      <div class="faq-item"><button class="faq-btn"><span>Кто может подключиться?</span><span>+</span></button><div class="faq-content">Основной фокус, юрлица, ИП и самозанятые. Если у вас другой формат работы, лучше оставить заявку и уточнить возможность подключения.</div></div>
+      <div class="faq-item"><button class="faq-btn"><span>Какие документы и данные понадобятся?</span><span>+</span></button><div class="faq-content">Базовые реквизиты, контактные данные и информация о формате бизнеса. Если не уверены, начните с консультации, и мы подскажем, что подготовить.</div></div>
+      <div class="faq-item"><button class="faq-btn"><span>Зачем сначала консультация, если можно сразу заполнить анкету?</span><span>+</span></button><div class="faq-content">Консультация нужна тем, кто хочет сначала разобраться в условиях, документах и формате работы. Если вы уже готовы подключаться, можно сразу перейти к анкете.</div></div>
+      <div class="faq-item"><button class="faq-btn"><span>Сколько можно сэкономить на доставке?</span><span>+</span></button><div class="faq-content">Возможны скидки до 70%, в зависимости от параметров отправлений и формата работы.</div></div>
+      <div class="faq-item"><button class="faq-btn"><span>Что будет после заполнения анкеты?</span><span>+</span></button><div class="faq-content">Менеджер свяжется с вами, уточнит данные, поможет пройти оформление и доведёт до подключения.</div></div>
+    </section>
+
+    <section class="section" id="final-cta">
+      <div class="cta-band">
+        <div>
+          <div class="eyebrow" style="background:rgba(255,255,255,.12); color:#dbf5e3;">Финальный CTA</div>
+          <h2>Подключите доставку через СДЭК без лишней бюрократии</h2>
+          <p style="margin-top:12px;">Оставьте заявку, и мы поможем пройти оформление, разобраться в условиях и выйти на первую отправку.</p>
+        </div>
+        <div class="cta-row" style="justify-content:flex-end; margin:0;">
+          <button class="btn btn-secondary" data-open-modal="consult">Консультация</button>
+          <button class="btn btn-main" data-open-modal="questionnaire">Заполнить анкету</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-box">
+      <div>
+        <strong>Контакты и рабочая информация</strong>
+        <div class="muted" style="margin-top:8px;">+7 (916) 945-58-18 · i.turukin@cdek.ru</div>
+        <div class="muted" style="margin-top:4px;">Черновой макет v1.6 для редизайна и переноса в Tilda.</div>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Наверх</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#compare">Сравнение</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="sticky-mobile">
+    <button class="btn btn-secondary" data-open-modal="consult">Консультация</button>
+    <button class="btn btn-main" data-open-modal="questionnaire">Анкета</button>
+  </div>
+
+  <div class="floating-actions">
+    <a class="float-btn float-call" href="tel:+79169455818" title="Позвонить">☎</a>
+    <button class="float-btn float-up" id="scrollTopBtn" title="Наверх">↑</button>
+  </div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <div style="margin-bottom:16px; padding-right:44px;">
+        <div class="eyebrow" id="modalEyebrow">Консультация</div>
+        <h3 id="modal-title" style="font-size:28px; margin-bottom:8px;">Получить консультацию по подключению</h3>
+        <p class="muted" id="modalText">Оставьте контакты, менеджер свяжется с вами, ответит на вопросы и подскажет, как лучше пройти подключение в вашем случае.</p>
+      </div>
+
+      <div id="consultBlock">
+        <form class="js-form" data-success="Спасибо. Менеджер свяжется с вами и подскажет следующий шаг.">
+          <div class="form-grid">
+            <div class="field"><label>Имя</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field"><label>Телефон</label><input required data-phone /><div class="error">Введите телефон</div></div>
+            <div class="field full"><label>Компания / ИП / Самозанятый</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field full"><label>Коротко о задаче (необязательно)</label><textarea></textarea><div class="error">Заполните поле</div></div>
+            <div class="field full checkbox"><input type="checkbox" required /><div>Нажимая кнопку, вы соглашаетесь на обработку персональных данных</div></div>
+          </div>
+          <div class="cta-row" style="margin-bottom:8px;"><button class="btn btn-main" type="submit">Отправить заявку</button></div>
+          <div class="form-note">Без обязательств. Если вам нужно понять условия, формат работы и документы, начнём с этого.</div>
+          <div class="form-success"></div>
+        </form>
+      </div>
+
+      <div id="questionnaireBlock" class="hidden">
+        <div class="modal-tabs">
+          <button class="modal-tab active" type="button" data-form-tab="biz">Юрлица и ИП</button>
+          <button class="modal-tab" type="button" data-form-tab="self">Самозанятые</button>
+        </div>
+
+        <form class="js-form modal-form-tab" data-tab-content="biz" data-success="Анкета отправлена. Менеджер проверит данные и свяжется с вами.">
+          <div class="form-grid">
+            <div class="field"><label>Наименование компании / ИП</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field"><label>ИНН</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field full"><label>Юридический адрес</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field"><label>БИК банка</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field"><label>Расчётный счёт</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field full"><label>Корреспондентский счёт</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field"><label>Телефон</label><input required data-phone /><div class="error">Введите телефон</div></div>
+            <div class="field"><label>E-mail</label><input required type="email" /><div class="error">Введите корректный e-mail</div></div>
+            <div class="field full"><label>Сайт / интернет-магазин</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field full"><label>Комментарий</label><textarea required></textarea><div class="error">Заполните поле</div></div>
+            <div class="field full checkbox"><input type="checkbox" required /><div>Нажимая кнопку, вы соглашаетесь на обработку персональных данных</div></div>
+          </div>
+          <div class="cta-row" style="margin-bottom:8px;"><button class="btn btn-main" type="submit">Отправить анкету</button></div>
+          <div class="form-note">Если не уверены, какие данные понадобятся, можно начать с консультации.</div>
+          <div class="form-success"></div>
+        </form>
+
+        <form class="js-form modal-form-tab hidden" data-tab-content="self" data-success="Анкета для самозанятого отправлена. Скоро с вами свяжутся.">
+          <div class="form-grid">
+            <div class="field"><label>ФИО</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field"><label>ИНН</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field full"><label>Адрес регистрации</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field"><label>БИК банка</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field"><label>Расчётный счёт</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field full"><label>Корреспондентский счёт</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field"><label>Паспорт серия / номер</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field"><label>Дата рождения</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field"><label>Телефон</label><input required data-phone /><div class="error">Введите телефон</div></div>
+            <div class="field"><label>E-mail</label><input required type="email" /><div class="error">Введите корректный e-mail</div></div>
+            <div class="field full"><label>Сайт / страница продаж</label><input required /><div class="error">Заполните поле</div></div>
+            <div class="field full"><label>Комментарий</label><textarea required></textarea><div class="error">Заполните поле</div></div>
+            <div class="field full checkbox"><input type="checkbox" required /><div>Нажимая кнопку, вы соглашаетесь на обработку персональных данных</div></div>
+          </div>
+          <div class="cta-row" style="margin-bottom:8px;"><button class="btn btn-main" type="submit">Отправить анкету</button></div>
+          <div class="form-note">Если хотите сначала уточнить условия, можно начать с консультации.</div>
+          <div class="form-success"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal');
+    const modalClose = document.getElementById('modalClose');
+    const modalTitle = document.getElementById('modal-title');
+    const modalEyebrow = document.getElementById('modalEyebrow');
+    const modalText = document.getElementById('modalText');
+    const consultBlock = document.getElementById('consultBlock');
+    const questionnaireBlock = document.getElementById('questionnaireBlock');
+
+    function resetModalTabs() {
+      document.querySelectorAll('.modal-tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.modal-form-tab').forEach(form => form.classList.add('hidden'));
+      const firstTab = document.querySelector('[data-form-tab="biz"]');
+      const firstForm = document.querySelector('[data-tab-content="biz"]');
+      if (firstTab) firstTab.classList.add('active');
+      if (firstForm) firstForm.classList.remove('hidden');
+    }
+
+    function openModal(type='consult') {
+      document.body.classList.add('modal-open');
+      modal.classList.add('open');
+      if (type === 'consult') {
+        modalEyebrow.textContent = 'Консультация';
+        modalTitle.textContent = 'Получить консультацию';
+        modalText.textContent = 'Оставьте контакты, и менеджер подскажет по условиям, документам и следующему шагу.';
+        consultBlock.classList.remove('hidden');
+        questionnaireBlock.classList.add('hidden');
+      }
+      if (type === 'questionnaire') {
+        modalEyebrow.textContent = 'Анкета на подключение';
+        modalTitle.textContent = 'Заполнить анкету на подключение';
+        modalText.textContent = 'Выберите подходящий формат и заполните основные данные, чтобы мы могли быстрее связаться с вами и запустить оформление.';
+        consultBlock.classList.add('hidden');
+        questionnaireBlock.classList.remove('hidden');
+        resetModalTabs();
+      }
+    }
+    function closeModal() { modal.classList.remove('open'); document.body.classList.remove('modal-open'); }
+
+    document.querySelectorAll('[data-open-modal="consult"]').forEach(btn => btn.addEventListener('click', () => openModal('consult')));
+    document.querySelectorAll('[data-open-modal="questionnaire"]').forEach(btn => btn.addEventListener('click', () => openModal('questionnaire')));
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+    document.querySelectorAll('.modal-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const key = tab.dataset.formTab;
+        document.querySelectorAll('.modal-tab').forEach(t => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('.modal-form-tab').forEach(form => form.classList.toggle('hidden', form.dataset.tabContent !== key));
+      });
+    });
+
+    document.querySelectorAll('.faq-btn').forEach(btn => btn.addEventListener('click', () => btn.parentElement.classList.toggle('open')));
+
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 500) scrollTopBtn.classList.add('show');
+      else scrollTopBtn.classList.remove('show');
+    });
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    document.querySelectorAll('[data-phone]').forEach(input => {
+      input.addEventListener('input', () => {
+        let v = input.value.replace(/\D/g, '');
+        if (v.startsWith('8')) v = '7' + v.slice(1);
+        if (!v.startsWith('7')) v = '7' + v;
+        v = v.slice(0, 11);
+        let out = '+7';
+        if (v.length > 1) out += ' (' + v.slice(1, 4);
+        if (v.length >= 4) out += ') ' + v.slice(4, 7);
+        if (v.length >= 7) out += '-' + v.slice(7, 9);
+        if (v.length >= 9) out += '-' + v.slice(9, 11);
+        input.value = out;
+      });
+    });
+
+    function validateField(field) {
+      const input = field.querySelector('input, textarea');
+      if (!input) return true;
+      let valid = true;
+      if (input.type === 'checkbox') valid = input.checked;
+      else if (input.type === 'email') valid = /.+@.+\..+/.test(input.value.trim());
+      else if (input.hasAttribute('data-phone')) valid = input.value.replace(/\D/g, '').length >= 11;
+      else valid = input.value.trim() !== '';
+      field.classList.toggle('invalid', !valid);
+      return valid;
+    }
+
+    document.querySelectorAll('.js-form').forEach(form => {
+      const fields = form.querySelectorAll('.field');
+      fields.forEach(field => {
+        const input = field.querySelector('input, textarea');
+        if (!input) return;
+        input.addEventListener('input', () => validateField(field));
+        input.addEventListener('change', () => validateField(field));
+      });
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        let ok = true;
+        fields.forEach(field => { if (!validateField(field)) ok = false; });
+        if (!ok) return;
+        const grid = form.querySelector('.form-grid');
+        const row = form.querySelector('.cta-row');
+        const note = form.querySelector('.form-note');
+        const success = form.querySelector('.form-success');
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) { btn.disabled = true; btn.textContent = 'Отправляем...'; }
+        setTimeout(() => {
+          if (grid) grid.classList.add('hidden');
+          if (row) row.classList.add('hidden');
+          if (note) note.classList.add('hidden');
+          if (success) { success.style.display = 'block'; success.textContent = form.dataset.success || 'Форма отправлена'; }
+          if (btn) { btn.disabled = false; btn.textContent = 'Отправить'; }
+        }, 700);
+      });
+    });
+  </script>
+</body>
+</html>
